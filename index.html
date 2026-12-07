@@ -16,8 +16,16 @@
     <button class="on" type="button" data-f="all" aria-current="page">Home</button><button type="button" data-f="Film">Movies</button><button type="button" data-f="Series">Series</button><button class="hm" type="button" data-f="list">My List</button>
   </div>
   <span class="sp"></span>
-
-  <input class="search" id="q" placeholder="Search titles" aria-label="Search titles">
+  <div class="nav-tools">
+    <div class="continue-menu" id="continueMenu">
+      <button class="continue-toggle" id="continueToggle" type="button" aria-label="Continue watching" aria-expanded="false" aria-controls="continueDropdown" title="Continue watching">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="m10 8 6 4-6 4z"></path></svg>
+        <span class="continue-count" id="continueCount" hidden></span>
+      </button>
+      <div class="continue-dropdown" id="continueDropdown" role="region" aria-label="Continue watching"></div>
+    </div>
+    <input class="search" id="q" placeholder="Search titles" aria-label="Search titles">
+  </div>
 </nav>
 
 <div class="holiday-effects" id="holidayEffects" aria-hidden="true"></div>
