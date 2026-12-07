@@ -80,7 +80,6 @@ const detailPlayer=document.getElementById("detailPlayer");
 const detailStream=document.getElementById("detailStream");
 const detailVideo=document.getElementById("detailVideo");
 const playerFrame=document.getElementById("playerFrame");
-const externalPlayerLink=document.getElementById("externalPlayerLink");
 const detailPlayerMessage=document.getElementById("detailPlayerMessage");
 const episodeControls=document.getElementById("episodeControls");
 const episodeSeason=document.getElementById("episodeSeason");
@@ -863,8 +862,6 @@ function stopDetailStream(){
   if(detailPlayerWindow&&!detailPlayerWindow.closed)detailPlayerWindow.close();
   detailPlayerWindow=null;
   detailStream.removeAttribute("src");
-  externalPlayerLink.removeAttribute("href");
-  externalPlayerLink.hidden=true;
   detailStream.hidden=true;
   playerFrame.hidden=true;
   episodeControls.hidden=true;
@@ -880,8 +877,6 @@ function stopDetailStream(){
   detailPlayButton.textContent="▶ Play";
 }
 function launchDetailPlayer(url){
-  externalPlayerLink.href=url;
-  externalPlayerLink.hidden=false;
   if(window.self===window.top){
     detailStream.src=url;
     detailStream.hidden=false;
@@ -896,7 +891,7 @@ function launchDetailPlayer(url){
     detailPlayerWindow.location.replace(url);
     detailPlayerMessage.textContent="The player is open in a separate tab.";
   }else{
-    detailPlayerMessage.textContent="This preview may block the player. Use the link below, or open this website directly in your browser.";
+    detailPlayerMessage.textContent="This preview may block the player. Open this website directly in your browser.";
   }
   detailPlayerMessage.hidden=false;
 }
@@ -992,7 +987,7 @@ function playSelectedSeriesEpisode(tmdbId){
   const season=Number(episodeSeason.value);
   const episode=Number(episodeNumber.value);
   if(!Number.isInteger(season)||season<1||!Number.isInteger(episode)||episode<1)return;
-  const url=`https://vidcore.org/embed/tv/${tmdbId}/${season}/${episode}`;
+  const url=`https://vidfast.vc/tv/${tmdbId}/${season}/${episode}?theme=2980B9&autoPlay=true`;
   launchDetailPlayer(url);
 }
 async function changeSeriesSeason(){
@@ -1119,7 +1114,7 @@ async function playDetailStream(index){
       episodeControls.hidden=false;
       playSelectedSeriesEpisode(tmdbId);
     }else{
-      const url=`https://vidcore.org/embed/movie/${tmdbId}`;
+      const url=`https://vidfast.vc/movie/${tmdbId}?theme=2980B9&autoPlay=true`;
       launchDetailPlayer(url);
     }
     detailPlayButton.textContent="Hide player";
